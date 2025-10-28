@@ -1,0 +1,8 @@
+
+body {
+  font-family: Arial;
+  background: #f8f8f8;
+}
+form input, form button {
+  margin: 10px;
+}

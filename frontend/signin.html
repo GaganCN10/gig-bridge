@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign-In | GigBridge</title>
+  <link rel="stylesheet" href="signinstyle.css" />
+</head>
+<body>
+  <div class="card">
+    <h2>Create Account</h2>
+    <!-- Role selection -->
+    <div class="role-select">
+      <label>
+        <input type="radio" name="role" value="employer" checked />
+        Employer
+      </label>
+      <label>
+        <input type="radio" name="role" value="student" />
+        Student
+      </label>
+    </div>
+
+    <!-- Employer Form -->
+    <form id="employerForm" class="active">
+      <input type="text" id="employerCompany" placeholder="Catering Name" required />
+      <input type="email" id="employerEmail" placeholder="Email" required />
+      <input type="password" id="employerPassword" placeholder="Create Password" required />
+      <input type="password" id="employerConfirm" placeholder="Verify Password" required />
+      <button type="submit">Sign-in as Employer</button>
+    </form>
+
+    <!-- Student Form -->
+    <form id="studentForm" style="display:none;">
+      <input type="text" id="studentName" placeholder="Full Name" required />
+      <input type="email" id="studentEmail" placeholder="Email" required />
+      <input type="password" id="studentPassword" placeholder="Create Password" required />
+      <input type="password" id="studentConfirm" placeholder="Verify Password" required />
+      <button type="submit">Sign Up as Student</button>
+    </form>
+  </div>
+
+  <script>
+    const roleRadios = document.querySelectorAll('input[name="role"]');
+    const employerForm = document.getElementById('employerForm');
+    const studentForm = document.getElementById('studentForm');
+
+    roleRadios.forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const isEmployer = radio.value === 'employer';
+        employerForm.style.display = isEmployer ? 'block' : 'none';
+        studentForm.style.display = isEmployer ? 'none' : 'block';
+      });
+    });
+
+    employerForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const companyName = document.getElementById("employerCompany").value;
+      const email = document.getElementById("employerEmail").value;
+      const password = document.getElementById("employerPassword").value;
+      const confirm = document.getElementById("employerConfirm").value;
+      if (password !== confirm) return alert("Passwords do not match");
+      const res = await fetch("http://localhost:5000/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "employer", companyName, email, password })
+      });
+      const data = await res.json();
+      alert(data.message || data.error);
+    });
+
+    studentForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value;
+      const email = document.getElementById("studentEmail").value;
+      const password = document.getElementById("studentPassword").value;
+      const confirm = document.getElementById("studentConfirm").value;
+      if (password !== confirm) return alert("Passwords do not match");
+      const res = await fetch("http://localhost:5000/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "student", name, email, password })
+      });
+      const data = await res.json();
+      alert(data.message || data.error);
+    });
+  </script>
+</body>
+</html>

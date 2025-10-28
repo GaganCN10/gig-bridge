@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employer Dashboard</title>
+  <link rel="stylesheet" href="employer_dashboard.css">
+</head>
+<body>
+  <h1>Welcome, Employer</h1>
+  <form id="postJobForm">
+    <input type="text" placeholder="Job Title" name="title" required />
+    <input type="text" placeholder="Description" name="description" required />
+    <input type="number" placeholder="Slots Available" name="slots" required />
+    <button type="submit">Post Job</button>
+  </form>
+  <h2>Previous Job Posts</h2>
+  <div id="jobList"></div>
+  <script src="app.js"></script>
+</body>
+</html>

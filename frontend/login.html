@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login Page | GigBridge</title>
+  <link rel="stylesheet" href="loginstyle.css" />
+</head>
+<body>
+  <div class="background">
+    <div class="login-card">
+      <div class="header">
+        <h1>Welcome!</h1>
+        <p>Please login to continue</p>
+      </div>
+      <form class="login-form" id="loginForm">
+        <input type="email" id="email" placeholder="Email" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <select id="type" required>
+          <option value="">Select Role</option>
+          <option value="student">Student</option>
+          <option value="employer">Employer</option>
+        </select>
+        <button type="submit">Login</button>
+        <p class="signup-text">Don't have an account? <a href="signin.html">Sign-in</a></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const type = document.getElementById("type").value;
+
+      const response = await fetch("http://localhost:5000/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password, type })
+      });
+
+      const data = await response.json();
+      if (response.ok) {
+        alert("Login successful!");
+        // window.location.href = "dashboard.html"; // optional redirect
+      } else {
+        alert("Login failed: " + data.error);
+      }
+    });
+  </script>
+</body>
+</html>
